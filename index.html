@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeamSync Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="nav">
+    <h3>Welcome to TeamSync Hub</h3>
+    </div>
+
+
+    <div class="index-page">
+        <div id="login">
+            <h4>Already have an account?</h4>
+            <a href="login.html">Login</a>
+        </div>
+        <div id="register">
+           <h4>New user?</h4>
+           <a href="register.html">Register</a>
+        </div>
+    </div>
+    <script>
+    const loginForm = document.getElementById('login-page');
+
+   loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const email = document.getElementById('user-mail').value;
+    const pass = document.getElementById('user-password').value;
+
+    try {
+        const response = await fetch('http://localhost:5000/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, pass })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            alert(data.message);
+            localStorage.setItem('userName', data.user.name); 
+    
+            window.location.href = 'index.html'; 
+        } else {
+            alert(data.message || "Login failed");
+        }
+    } catch (err) {
+        console.error("Login error:", err);
+    }
+});
+   </script>
+
+</body>
+   
+</html>

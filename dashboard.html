@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+   
+</head>
+<div id="Edit_block">
+<div id="Newtask_form">
+            <h3>Create New Task</h3>
+            <div class="input_group">
+                <input type="text" id="task_input" placeholder="Task Title">
+                <textarea id="desc_input" placeholder="Add details..."></textarea>
+            </div>
+            
+            <div class="form_row">
+                <select id="prio_input">
+                    <option value="High">🔴 High Priority</option>
+                    <option value="Medium">🟡 Medium</option>
+                    <option value="Low">🟢 Low</option>
+                </select>
+                <input type="date" id="date_input">
+                <button type="submit" id="add_task">Add Task +</button>
+            </div>
+        </div>
+
+  <div id="onGoing_tasks">
+      <button type="button" id="Edit_onGoing">Edit ongoing tasks</button>
+  </div>
+
+  </div>
+  
+
+   <div class="board">
+    <div id="to-do" class="column">
+        <h3>TO-DO</h3>
+        <div class="task_list_area" id="todo_list">
+            </div>
+    </div>
+
+    <div id="in_Progress" class="column">
+        <h3>IN_PROGRESS</h3>
+        <div class="task_list_area" id="progress_list"></div>
+    </div>
+
+    <div id="completed" class="column">
+        <h3>COMPLETED</h3>
+        <div class="task_list_area" id="completed_list"></div>
+    </div>
+</div>
+    
+       
+
+  <script src="script.js">
+    
+  </script>
+<style>
+    
+  body {
+    font-family: sans-serif;
+    background-color: #f0f0f0;
+    padding: 20px;
+}
+
+#Edit_block {
+    background: white;
+    padding: 20px;
+    border: 2px solid #ccc;
+    margin-bottom: 20px;
+    display: flex; 
+    justify-content: space-between;
+}
+
+#Newtask_form {
+    display: block; 
+    width: 60%;
+}
+
+#Newtask_form input, #Newtask_form textarea, #Newtask_form select {
+    display: block; 
+    margin-bottom: 10px;
+    width: 100%;
+    padding: 8px;
+}
+
+
+.board {
+    display: flex; 
+    gap: 15px;    
+}
+
+.column {
+    background-color: #ddd;
+    width: 33%;      
+    min-height: 300px;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+
+#add_task {
+    background-color: blue;
+    color: white;
+    padding: 10px;
+    cursor: pointer;
+}
+</style>
+</body>
+</html>
+
+
